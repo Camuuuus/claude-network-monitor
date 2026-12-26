@@ -102,7 +102,7 @@ class Discovery(unittest.TestCase):
         cfg.write_text('fixture',encoding='utf8')
         with patch.object(locations,'ROOT',self.root),patch.object(locations,'FILE',self.root/'paths.json'):
             locations.save(str(cfg),str(file),lambda p:{'example':{}})
-            self.assertEqual(locations.core(),file)
+            self.assertEqual(locations.core(),file.resolve(strict=True))
             file.write_bytes(b'changed')
             with self.assertRaises(RuntimeError):locations.core()
 
